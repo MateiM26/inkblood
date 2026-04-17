@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INKBLOOD — Tattoo Studio Manchester</title>
+<meta name="description" content="Custom tattoo art in Manchester's Northern Quarter. Book a free consultation. Black & grey, fine line, Japanese traditional and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=1400&q=80" fetchpriority="high">
+<style>
+/* ── RESET & BASE ── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a;
+  --bg2:#111;
+  --bg3:#161616;
+  --border:rgba(255,255,255,0.07);
+  --text:#f2ede8;
+  --muted:rgba(242,237,232,0.42);
+  --red:#e63946;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ── TYPOGRAPHY ── */
+.label{
+  font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:.6rem;
+}
+.label::before{content:'';display:block;width:1.5rem;height:1px;background:currentColor;flex-shrink:0}
+h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(4.5rem,14vw,10rem);
+  line-height:.88;letter-spacing:.01em;
+}
+h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.8rem,6vw,5rem);
+  line-height:.92;letter-spacing:.02em;
+}
+h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:.03em;line-height:1}
+p{font-size:.95rem;line-height:1.85;color:var(--muted)}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  padding:.9rem 2rem;
+  transition:transform 160ms var(--ease-out),opacity 200ms ease;
+  cursor:pointer;
+}
+.btn:active{transform:scale(0.97)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{opacity:.88}
+.btn-outline{
+  border:1px solid rgba(255,255,255,.2);color:var(--text);
+  transition:transform 160ms var(--ease-out),border-color 200ms ease,background 200ms ease;
+}
+.btn-outline:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.04)}
+.btn-outline:active{transform:scale(0.97)}
+.btn-ghost{
+  font-size:.75rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:3px;
+  transition:color 200ms ease,border-color 200ms ease;
+}
+.btn-ghost:hover{color:var(--text);border-color:rgba(255,255,255,.4)}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:1.25rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .5s ease,border-color .5s ease;
+  border-bottom:1px solid transparent;
+}
+nav.stuck{background:rgba(10,10,10,.95);border-color:var(--border);backdrop-filter:blur(12px)}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.4rem;letter-spacing:.15em;
+}
+.nav-logo em{color:var(--red);font-style:normal}
+.nav-links{list-style:none;display:none;gap:2.5rem;align-items:center}
+.nav-links a{
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,237,232,0.7);
+  transition:color 200ms ease;
+}
+.nav-links a:hover{color:var(--red)}
+.nav-cta{display:none}
+.nav-mobile-book{
+  font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--red);color:#fff;
+  padding:.55rem 1.1rem;
+  transition:transform 160ms var(--ease-out),opacity 200ms ease;
+}
+.nav-mobile-book:active{transform:scale(0.97)}
+@media(min-width:900px){
+  nav{padding:1.2rem calc((100vw - 1100px)/2 + 4rem)}@media(min-width:1400px){nav{padding:1.2rem calc((100vw - 1400px)/2 + 4rem)}}
+  nav > *{max-width:none}
+  .nav-links{display:flex}
+  .nav-cta{display:block}
+  .nav-mobile-book{display:none}
+}
+
+/* ── HERO ── */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  overflow:hidden;
+}
+.hero-media{
+  position:absolute;inset:0;z-index:0;
+}
+.hero-media img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:65% center;
+  filter:brightness(.45) contrast(1.1);
+}
+@media(min-width:900px){
+  .hero-media{overflow:hidden}
+  .hero-media img{
+    object-position:center center;
+    transform:scale(0.72);
+    transform-origin:center center;
+    filter:brightness(.5) contrast(1.1);
+  }
+}
+/* Emil: gradient overlay - never animate background */
+.hero-media::after{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(to top, rgba(10,10,10,1) 0%, rgba(10,10,10,.85) 25%, rgba(10,10,10,.3) 55%, transparent 80%),
+    linear-gradient(to right, rgba(10,10,10,.7) 0%, transparent 60%);
+}
+.hero-body{
+  position:relative;z-index:1;
+  padding:6rem 1.2rem 2rem;
+  display:flex;flex-direction:column;gap:1.5rem;
+}
+.hero-label{color:var(--red)}
+.hero-label::before{background:var(--red)}
+.hero h1 span{display:block}
+.hero-sub{max-width:360px}
+.hero-actions{display:flex;flex-direction:column;gap:.9rem;align-items:flex-start}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--border);
+  padding-top:1.5rem;margin-top:.5rem;
+  gap:1rem;
+}
+.hero-stat-n{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;line-height:1;color:var(--text);
+}
+.hero-stat-l{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
+
+@media(min-width:900px){
+  .hero-media::after{
+    background:
+      linear-gradient(to right, rgba(10,10,10,1) 0%, rgba(10,10,10,.9) 30%, rgba(10,10,10,.3) 65%, transparent 100%),
+      linear-gradient(to top, rgba(10,10,10,.5) 0%, transparent 40%);
+  }
+  .hero-body{
+    padding:8rem calc((100vw - 1100px)/2 + 4rem) 3rem;
+    gap:1.8rem;
+  }
+}
+@media(min-width:1400px){
+  .hero-body{
+    padding-left:calc((100vw - 1400px)/2 + 4rem);
+    padding-right:calc((100vw - 1400px)/2 + 4rem);
+  }
+  .hero-actions{flex-direction:row;align-items:center;gap:1.5rem}
+  .hero-stats{gap:3rem;padding-top:2rem}
+  .hero-stat-n{font-size:2.6rem}
+}
+
+/* ── MARQUEE ── */
+.marquee-wrap{
+  overflow:hidden;padding:.85rem 0;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:var(--bg2);
+}
+.marquee-track{
+  display:flex;white-space:nowrap;gap:0;
+  animation:marquee 26s linear infinite;
+  will-change:transform;
+}
+.marquee-item{
+  display:inline-flex;align-items:center;gap:1.5rem;padding:0 1.5rem;
+  font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+}
+.marquee-sep{
+  width:4px;height:4px;background:var(--red);border-radius:50%;flex-shrink:0;
+}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* ── SECTIONS ── */
+.section{padding:4rem 1.2rem}
+@media(min-width:600px){.section{padding:5rem 2rem}}@media(min-width:900px){.section{padding:6rem calc((100vw - 1100px)/2 + 4rem)}}@media(min-width:1400px){.section{padding:6rem calc((100vw - 1400px)/2 + 4rem)}}
+.section-inner{max-width:none;margin:0;padding:0}
+/* Nav inner — same horizontal rhythm as sections */
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;
+}
+
+/* ── ABOUT ── */
+.about-grid{
+  display:flex;flex-direction:column;gap:3rem;margin-top:3.5rem;
+}
+.about-img-wrap{
+  position:relative;flex-shrink:0;
+  aspect-ratio:4/5;overflow:hidden;
+}
+.about-img-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.8) contrast(1.05);
+  transition:transform .6s var(--ease-out);
+}
+.about-img-wrap:hover img{transform:scale(1.03)}
+.about-badge{
+  position:absolute;bottom:0;right:0;
+  background:var(--red);color:#fff;
+  padding:1.2rem 1.5rem;text-align:center;
+  pointer-events:none;
+}
+.about-badge-n{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;line-height:1}
+.about-badge-l{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-top:.2rem}
+.about-text{display:flex;flex-direction:column;gap:1.2rem}
+.about-checks{list-style:none;display:flex;flex-direction:column;gap:.65rem;margin:.3rem 0}
+.about-checks li{
+  display:flex;align-items:center;gap:.75rem;
+  font-size:.88rem;color:var(--text);
+}
+.about-checks li::before{
+  content:'';width:18px;height:1px;background:var(--red);flex-shrink:0;
+}
+@media(min-width:900px){
+  .about-grid{flex-direction:row;align-items:center;gap:6rem}
+  .about-img-wrap{width:42%;aspect-ratio:3/4}
+  .about-text{flex:1}
+}
+
+
+/* ── ARTISTS ── */
+.artists-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem;
+}
+.artists-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(min-width:900px){.artists-grid{grid-template-columns:repeat(3,1fr)}}
+.artist-card{
+  position:relative;aspect-ratio:2/3;overflow:hidden;background:var(--bg3);
+  /* Emil: hover scale on the image, not the card */
+}
+.artist-card img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+  filter:brightness(.55);
+  transition:transform .6s var(--ease-out),filter .4s ease;
+}
+.artist-card:hover img{transform:scale(1.05);filter:brightness(.7)}
+.artist-pill{
+  position:absolute;top:1rem;left:1rem;
+  background:var(--red);color:#fff;
+  font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+  padding:.25rem .7rem;
+}
+.artist-foot{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:2.5rem 1.2rem 1.2rem;
+  background:linear-gradient(to top, rgba(10,10,10,.96) 0%, transparent 100%);
+}
+.artist-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.04em;line-height:1}
+@media(min-width:900px){.artist-name{font-size:1.9rem}}
+.artist-style{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+
+/* ── TATTOO GALLERY GRID ── */
+.tattoo-gallery{background:var(--bg2)}
+.tattoo-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3px;margin-top:3rem;
+}
+@media(min-width:600px){.tattoo-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.tattoo-grid{grid-template-columns:repeat(4,1fr);gap:6px}}
+.tattoo-card{
+  position:relative;overflow:hidden;
+  aspect-ratio:3/4;background:var(--bg3);
+}
+.tattoo-card img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.75);
+  /* Emil: transform + filter only, GPU-accelerated */
+  transition:transform .5s var(--ease-out),filter .4s ease;
+}
+.tattoo-card:hover img{transform:scale(1.06);filter:brightness(.5)}
+/* Overlay — slides up on hover */
+.tattoo-overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:1.8rem 1rem 1rem;
+  background:linear-gradient(to top, rgba(10,10,10,.95) 0%, transparent 100%);
+  /* Emil: ease-out for entering, translateY for GPU-accelerated motion */
+  transform:translateY(100%);
+  transition:transform 300ms var(--ease-out);
+}
+.tattoo-card:hover .tattoo-overlay{transform:translateY(0)}
+/* Touch devices: always show overlay */
+@media(hover:none){
+  .tattoo-overlay{transform:translateY(0)}
+  .tattoo-card img{filter:brightness(.6)}
+}
+.tattoo-artist{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.1rem;letter-spacing:.04em;line-height:1;
+}
+@media(min-width:900px){.tattoo-artist{font-size:1.3rem}}
+.tattoo-style{
+  font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--red);margin-top:.25rem;
+}
+
+/* ── SERVICES ── */
+.services-bg{background:var(--bg2)}
+.services-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--border);margin-top:3rem;
+}
+@media(min-width:900px){.services-grid{grid-template-columns:repeat(4,1fr)}}
+.service-card{
+  background:var(--bg2);padding:2rem 1.5rem;
+  position:relative;overflow:hidden;
+  /* Emil: specify exact transition properties */
+  transition:background 250ms ease;
+}
+.service-card::after{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--red);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 300ms var(--ease-out);
+}
+.service-card:hover{background:var(--bg3)}
+.service-card:hover::after{transform:scaleX(1)}
+@media(min-width:900px){.service-card{padding:2.5rem 2rem}}
+.service-n{
+  font-family:'Bebas Neue',sans-serif;font-size:3rem;line-height:1;
+  color:rgba(255,255,255,0.2);margin-bottom:1.5rem;
+  transition:color 250ms ease;
+}
+@media(min-width:900px){.service-n{font-size:4.5rem}}
+.service-card:hover .service-n{color:rgba(230,57,70,.2)}
+.service-title{font-size:.92rem;font-weight:500;margin-bottom:.6rem;letter-spacing:.02em}
+.service-desc{font-size:.82rem;line-height:1.8}
+
+/* ── TESTIMONIALS ── */
+.testimonials{background:var(--bg2)}
+.t-slider-wrap{
+  position:relative;margin-top:2.5rem;
+  overflow:hidden;
+}
+.t-slider-track{
+  display:flex;
+  transition:transform 500ms cubic-bezier(0.23,1,0.32,1);
+  will-change:transform;
+}
+.t-slide{
+  flex:0 0 100%;
+  padding:0 1rem;
+}
+@media(min-width:900px){
+  .t-slide{flex:0 0 33.333%}
+}
+.t-card{
+  background:var(--bg3);
+  padding:2.5rem 2.2rem;
+  display:flex;flex-direction:column;gap:1rem;
+  height:100%;
+}
+.t-stars{display:flex;gap:.25rem}
+.t-star{
+  width:12px;height:12px;background:var(--red);flex-shrink:0;
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+.t-quote{
+  font-size:.9rem;line-height:1.85;color:var(--text);
+  font-style:italic;flex:1;
+}
+.t-quote::before{content:open-quote;font-family:Georgia,serif;font-size:3.5rem;line-height:.4;color:var(--red);display:block;margin-bottom:.6rem;}
+.t-author{
+  padding-top:1rem;border-top:1px solid var(--border);
+  display:flex;flex-direction:column;gap:.2rem;
+}
+.t-name{font-size:.88rem;font-weight:500;color:var(--text)}
+.t-meta{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+/* Arrow controls */
+.t-controls{
+  display:flex;align-items:center;justify-content:center;
+  gap:1rem;margin-top:2rem;
+}
+.t-arrow{
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--border);
+  background:none;color:var(--text);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:1rem;
+  transition:background 200ms ease,border-color 200ms ease,transform 160ms cubic-bezier(0.23,1,0.32,1);
+  flex-shrink:0;
+}
+.t-arrow:hover{background:var(--red);border-color:var(--red)}
+.t-arrow:active{transform:scale(0.95)}
+.t-dots{display:flex;gap:.5rem;align-items:center}
+.t-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--border);
+  transition:background 250ms ease,transform 250ms ease;
+  cursor:pointer;border:none;padding:0;
+}
+.t-dot.active{background:var(--red);transform:scale(1.3)}
+
+/* ── BOOKING ── */
+.booking-section{
+  background:var(--red);
+  padding:4rem 1.2rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+@media(min-width:900px){.booking-section{padding:6rem calc((100vw - 1100px)/2 + 4rem)}}@media(min-width:1400px){.booking-section{padding:6rem calc((100vw - 1400px)/2 + 4rem)}}
+.booking-section::before{
+  content:'BOOK';
+  position:absolute;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(8rem,20vw,18rem);
+  opacity:.06;
+  color:#fff;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+  pointer-events:none;
+  letter-spacing:.05em;
+}
+.booking-section h2{color:#fff;margin-bottom:.8rem}
+.booking-section p{color:rgba(255,255,255,.7);max-width:460px;margin:0 auto 2.5rem}
+.btn-white{
+  background:#fff;color:var(--red);
+  transition:transform 160ms var(--ease-out),opacity 200ms ease;
+}
+.btn-white:hover{opacity:.92}
+.btn-white:active{transform:scale(0.97)}
+
+/* ── FAQ ── */
+.faq-bg{background:var(--bg2)}
+.faq-list{margin-top:3rem;display:flex;flex-direction:column}
+@media(min-width:900px){
+  .faq-list{display:grid;grid-template-columns:1fr 1fr;column-gap:5rem}
+}
+.faq-item{border-top:1px solid var(--border);padding:1.25rem 0;cursor:pointer}
+.faq-item:last-child{border-bottom:1px solid var(--border)}
+@media(min-width:900px){
+  .faq-item:nth-child(2){border-top:1px solid var(--border)}
+  .faq-item:last-child{border-bottom:none}
+}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-size:.9rem;font-weight:500;color:var(--text);
+  user-select:none;
+}
+.faq-icon{
+  flex-shrink:0;width:20px;height:20px;border:1px solid var(--border);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  /* Emil: transform is GPU-accelerated; specify transition property */
+  transition:transform 300ms var(--ease-out),background 200ms ease,border-color 200ms ease;
+  color:var(--muted);font-size:.9rem;line-height:1;
+}
+.faq-item.open .faq-icon{
+  transform:rotate(45deg);
+  background:var(--red);border-color:var(--red);color:#fff;
+}
+.faq-a{
+  font-size:.85rem;color:var(--muted);line-height:1.85;
+  /* Emil: CSS transitions are interruptible, use max-height not keyframes */
+  max-height:0;overflow:hidden;
+  transition:max-height 350ms var(--ease-out),padding-top 200ms ease;
+}
+.faq-item.open .faq-a{max-height:220px;padding-top:.85rem}
+
+/* ── FOOTER ── */
+footer{
+  padding:3rem 1.2rem 1.5rem;
+  border-top:1px solid var(--border);
+}
+@media(min-width:900px){footer{padding:4rem calc((100vw - 1100px)/2 + 4rem) 2rem}}@media(min-width:1400px){footer{padding:4rem calc((100vw - 1400px)/2 + 4rem) 2rem}}
+.footer-top{display:flex;flex-direction:column;gap:3rem;margin-bottom:3rem}
+@media(min-width:900px){
+  .footer-top{flex-direction:row;justify-content:space-between;align-items:flex-start}
+}
+.footer-logo{
+  font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.15em;
+  display:block;margin-bottom:.7rem;
+}
+.footer-logo em{color:var(--red);font-style:normal}
+.footer-tagline{font-size:.82rem;color:var(--muted);max-width:240px;line-height:1.75}
+.footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+@media(min-width:900px){.footer-cols{grid-template-columns:repeat(3,1fr);gap:4rem}}
+.footer-col-title{
+  font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--red);margin-bottom:1rem;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.footer-col ul a{font-size:.84rem;color:var(--muted);transition:color 200ms ease}
+.footer-col ul a:hover{color:var(--text)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;
+  padding-top:2rem;border-top:1px solid var(--border);
+  font-size:.72rem;color:var(--muted);
+}
+.footer-credit a{color:var(--red);transition:opacity 200ms ease}
+.footer-credit a:hover{opacity:.8}
+
+/* ── SCROLL ANIMATIONS ── */
+/* Emil: use opacity + transform for enter animations */
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  /* Emil: ease-out for entering elements */
+  transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);
+}
+.reveal.in{opacity:1;transform:translateY(0)}
+/* Stagger children */
+.stagger .reveal:nth-child(1){transition-delay:0ms}
+.stagger .reveal:nth-child(2){transition-delay:60ms}
+.stagger .reveal:nth-child(3){transition-delay:120ms}
+.stagger .reveal:nth-child(4){transition-delay:180ms}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ── MOBILE STICKY CTA ── */
+.sticky-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:var(--red);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  padding:1rem;
+  font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  /* Emil: ease-out for entering, fast for exiting */
+  transform:translateY(100%);
+  transition:transform 400ms var(--ease-out);
+  box-shadow:0 -2px 30px rgba(230,57,70,.25);
+}
+.sticky-bar.show{transform:translateY(0)}
+@media(min-width:900px){.sticky-bar{display:none}}
+
+/* ── DESKTOP CURSOR ── */
+@media(hover:hover) and (pointer:fine){
+  body{cursor:none}
+  .c-dot{
+    position:fixed;width:6px;height:6px;border-radius:50%;
+    background:var(--red);pointer-events:none;z-index:9999;
+    transform:translate(-50%,-50%);
+    transition:background 200ms ease;
+  }
+  .c-dot.on-light{background:#fff}
+  .c-ring{
+    position:fixed;width:28px;height:28px;border-radius:50%;
+    border:1px solid rgba(230,57,70,.45);pointer-events:none;z-index:9998;
+    transform:translate(-50%,-50%);
+    transition:border-color 200ms ease;
+  }
+  .c-ring.on-light{border-color:rgba(255,255,255,.55)}
+}
+
+/* ── HAMBURGER MENU ── */
+.hamburger{
+  display:flex;flex-direction:column;justify-content:center;gap:5px;
+  width:36px;height:36px;cursor:pointer;
+  background:none;border:none;padding:4px;
+  -webkit-tap-highlight-color:transparent;
+}
+.hamburger span{
+  display:block;width:100%;height:1.5px;
+  background:var(--text);border-radius:2px;
+  transition:transform 300ms var(--ease-out),opacity 200ms ease,width 300ms ease;
+  transform-origin:center;
+}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;width:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* Mobile drawer */
+.mobile-menu{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  z-index:150;
+  background:var(--bg);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:2.5rem;
+  opacity:0;pointer-events:none;
+  transition:opacity 350ms var(--ease-out);
+}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.5rem,10vw,3.5rem);
+  letter-spacing:.08em;
+  color:var(--text);
+  text-decoration:none;
+  transition:color 200ms ease;
+}
+.mobile-menu a:hover{color:var(--red)}
+.mobile-menu .menu-book{
+  margin-top:1rem;
+  background:var(--red);color:#fff;
+  padding:.9rem 2.5rem;
+  font-family:'DM Sans',sans-serif;
+  font-size:.85rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+}
+@media(min-width:900px){
+  .hamburger{display:none}
+  .mobile-menu{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor (desktop only) -->
+<div class="c-dot" id="cDot" aria-hidden="true"></div>
+<div class="c-ring" id="cRing" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav id="nav" role="navigation" aria-label="Main">
+  <a href="#" class="nav-logo">INK<em>BLOOD</em></a>
+  <ul class="nav-links" role="list">
+    <li><a href="#about">Studio</a></li>
+    <li><a href="#artists">Artists</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="mailto:hello@inkblood.co.uk" class="btn nav-cta btn-red">Book Now</a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true">
+  <a href="#about" class="menu-link">Studio</a>
+  <a href="#artists" class="menu-link">Artists</a>
+  <a href="#gallery" class="menu-link">Gallery</a>
+  <a href="#services" class="menu-link">Services</a>
+  <a href="#faq" class="menu-link">FAQ</a>
+  <a href="mailto:hello@inkblood.co.uk" class="menu-link menu-book">Book Now</a>
+</div>
+
+<!-- STICKY MOBILE CTA -->
+<a href="mailto:hello@inkblood.co.uk" class="sticky-bar" id="stickyBar">Book a Free Consultation →</a>
+
+<!-- HERO -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-media" aria-hidden="true">
+    <picture>
+      <!-- Desktop: wider crop, more zoomed out -->
+      <source
+        media="(min-width:900px)"
+        srcset="
+          https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=1800&h=1000&fit=crop&crop=right&q=80 1800w,
+          https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=2400&h=1200&fit=crop&crop=right&q=80 2400w
+        "
+        sizes="100vw"
+      >
+      <!-- Mobile: tighter portrait crop -->
+      <source
+        media="(max-width:899px)"
+        srcset="
+          https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=700&h=1000&fit=crop&crop=right&q=75 700w,
+          https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=1000&h=1400&fit=crop&crop=right&q=75 1000w
+        "
+        sizes="100vw"
+      >
+      <img
+        src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=1400&q=80"
+        alt=""
+        fetchpriority="high"
+        decoding="async"
+        width="1800" height="1000"
+      >
+    </picture>
+  </div>
+  <div class="hero-body">
+    <div class="hero-body-inner">
+    <p class="label hero-label">Manchester, UK — Est. 2018</p>
+    <h1>
+      <span>INK</span>
+      <span>THAT</span>
+      <span style="color:var(--red)">SPEAKS</span>
+    </h1>
+    <p class="hero-sub">Custom tattoo art crafted with intention. From your first idea to a permanent mark that carries meaning for a lifetime.</p>
+    <div class="hero-actions">
+      <a href="mailto:hello@inkblood.co.uk" class="btn btn-red">Book Free Consult</a>
+      <a href="#artists" class="btn-ghost">Meet the Artists</a>
+    </div>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-n">6+</div>
+        <div class="hero-stat-l">Years Active</div>
+      </div>
+      <div>
+        <div class="hero-stat-n">2.4k</div>
+        <div class="hero-stat-l">Pieces Done</div>
+      </div>
+      <div>
+        <div class="hero-stat-n">8</div>
+        <div class="hero-stat-l">Artists</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Custom Tattoos<span class="marquee-sep"></span></span>
+    <span class="marquee-item">Black & Grey<span class="marquee-sep"></span></span>
+    <span class="marquee-item">Japanese Traditional<span class="marquee-sep"></span></span>
+    <span class="marquee-item">Fine Line<span class="marquee-sep"></span></span>
+    <span class="marquee-item">Neo-Traditional<span class="marquee-sep"></span></span>
+    <span class="marquee-item">Cover-Ups<span class="marquee-sep"></span></span>
+    <span class="marquee-item">Geometric<span class="marquee-sep"></span></span>
+    <span class="marquee-item">Portrait Work<span class="marquee-sep"></span></span>
+    <span class="marquee-item">Custom Tattoos<span class="marquee-sep"></span></span>
+    <span class="marquee-item">Black & Grey<span class="marquee-sep"></span></span>
+    <span class="marquee-item">Japanese Traditional<span class="marquee-sep"></span></span>
+    <span class="marquee-item">Fine Line<span class="marquee-sep"></span></span>
+    <span class="marquee-item">Neo-Traditional<span class="marquee-sep"></span></span>
+    <span class="marquee-item">Cover-Ups<span class="marquee-sep"></span></span>
+    <span class="marquee-item">Geometric<span class="marquee-sep"></span></span>
+    <span class="marquee-item">Portrait Work<span class="marquee-sep"></span></span>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials" id="testimonials">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="label">What Clients Say</p>
+      <h2>Real Stories</h2>
+    </div>
+    <div class="t-slider-wrap reveal">
+      <div class="t-slider-track" id="tTrack">
+
+        <div class="t-slide">
+          <div class="t-card">
+            <div class="t-stars"><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div></div>
+            <p class="t-quote">Jake took my rough sketch idea and turned it into something I genuinely couldn't have imagined. The detail in the shading is insane — every person who sees it asks where I got it done.</p>
+            <div class="t-author"><span class="t-name">Alex R.</span><span class="t-meta">Black & Grey Sleeve · Jake Moreno</span></div>
+          </div>
+        </div>
+
+        <div class="t-slide">
+          <div class="t-card">
+            <div class="t-stars"><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div></div>
+            <p class="t-quote">Sara is an absolute genius with fine line work. My botanical piece healed perfectly and still looks razor sharp two years later. The free consultation made the whole process feel so relaxed.</p>
+            <div class="t-author"><span class="t-name">Chloe M.</span><span class="t-meta">Fine Line Botanical · Sara Bell</span></div>
+          </div>
+        </div>
+
+        <div class="t-slide">
+          <div class="t-card">
+            <div class="t-stars"><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div></div>
+            <p class="t-quote">Yuki covered up an old tattoo I'd had for 10 years and hated. The Japanese piece she designed fits my arm perfectly — you'd never know there was anything underneath. Incredible work.</p>
+            <div class="t-author"><span class="t-name">Tom H.</span><span class="t-meta">Cover-Up · Japanese Style · Yuki Tanaka</span></div>
+          </div>
+        </div>
+
+        <div class="t-slide">
+          <div class="t-card">
+            <div class="t-stars"><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div></div>
+            <p class="t-quote">The studio is spotless, the vibe is relaxed, and Jake made me feel completely at ease even though it was my first tattoo. Already planning my next one.</p>
+            <div class="t-author"><span class="t-name">Priya S.</span><span class="t-meta">First Tattoo · Black & Grey · Jake Moreno</span></div>
+          </div>
+        </div>
+
+        <div class="t-slide">
+          <div class="t-card">
+            <div class="t-stars"><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div></div>
+            <p class="t-quote">Sara's fine line work is on another level. She took my Pinterest board and created something completely original. The attention to detail during the consultation set the whole thing apart.</p>
+            <div class="t-author"><span class="t-name">Hannah K.</span><span class="t-meta">Fine Line Portrait · Sara Bell</span></div>
+          </div>
+        </div>
+
+        <div class="t-slide">
+          <div class="t-card">
+            <div class="t-stars"><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div><div class="t-star"></div></div>
+            <p class="t-quote">Booked a full day session with Yuki for a large chest piece. She checked in constantly, kept the energy great, and the result is stunning. Best money I've ever spent on myself.</p>
+            <div class="t-author"><span class="t-name">Dan W.</span><span class="t-meta">Large Scale · Neo-Traditional · Yuki Tanaka</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="t-controls">
+      <button class="t-arrow" id="tPrev" aria-label="Previous">&#8592;</button>
+      <div class="t-dots" id="tDots"></div>
+      <button class="t-arrow" id="tNext" aria-label="Next">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img
+          src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=800&q=75"
+          alt="Tattoo artist sketching a custom design"
+          loading="lazy" decoding="async" width="800" height="1000"
+        >
+        <div class="about-badge" aria-hidden="true">
+          <div class="about-badge-n">6+</div>
+          <div class="about-badge-l">Years<br>of Art</div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <p class="label">Our Studio</p>
+        <h2>Where Skin Becomes Canvas</h2>
+        <p>Founded in 2018 with one principle — every tattoo should be as individual as the person wearing it. We don't do flash-off-the-wall. We do conversations, sketches, and results that last.</p>
+        <p>Our Northern Quarter studio brings together eight artists with diverse specialisms — from hyper-realistic portraiture to bold Japanese traditional work.</p>
+        <ul class="about-checks">
+          <li>Private consultation before every piece</li>
+          <li>Vegan-friendly, cruelty-free inks available</li>
+          <li>Sterile, fully licensed studio environment</li>
+          <li>Free touch-up within 6 weeks of your session</li>
+        </ul>
+        <a href="mailto:hello@inkblood.co.uk" class="btn btn-outline" style="align-self:flex-start">Book a Free Consult</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TATTOO GALLERY -->
+<section class="section tattoo-gallery" id="gallery">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="label">Recent Work</p>
+      <h2>Fresh Ink</h2>
+    </div>
+    <div class="tattoo-grid stagger">
+
+      <div class="tattoo-card reveal">
+        <img src="tattoo-skull.jpg" alt="Traditional skull tattoo by Jake Moreno" loading="lazy" width="600" height="800">
+        <div class="tattoo-overlay">
+          <div class="tattoo-artist">Jake Moreno</div>
+          <div class="tattoo-style">Traditional · Black & Grey</div>
+        </div>
+      </div>
+
+      <div class="tattoo-card reveal">
+        <img src="tattoo2.jpg" alt="Mandala geometric back piece by Yuki Tanaka" loading="lazy" width="600" height="800">
+        <div class="tattoo-overlay">
+          <div class="tattoo-artist">Yuki Tanaka</div>
+          <div class="tattoo-style">Geometric · Mandala</div>
+        </div>
+      </div>
+
+      <div class="tattoo-card reveal">
+        <img src="tattoo-compass.jpg" alt="Matching compass tattoos — Fine Line" loading="lazy" width="600" height="800">
+        <div class="tattoo-overlay">
+          <div class="tattoo-artist">Sara Bell</div>
+          <div class="tattoo-style">Fine Line · Geometric</div>
+        </div>
+      </div>
+
+      <div class="tattoo-card reveal">
+        <img src="tattoo-floral.jpg" alt="Fine line floral tattoo by Sara Bell" loading="lazy" width="600" height="800">
+        <div class="tattoo-overlay">
+          <div class="tattoo-artist">Sara Bell</div>
+          <div class="tattoo-style">Fine Line · Floral</div>
+        </div>
+      </div>
+
+      <div class="tattoo-card reveal">
+        <img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=600&q=75" alt="Geometric tattoo by Sara Bell" loading="lazy" width="600" height="800">
+        <div class="tattoo-overlay">
+          <div class="tattoo-artist">Sara Bell</div>
+          <div class="tattoo-style">Geometric</div>
+        </div>
+      </div>
+
+      <div class="tattoo-card reveal">
+        <img src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=600&q=75" alt="Portrait realism tattoo by Jake Moreno" loading="lazy" width="600" height="800">
+        <div class="tattoo-overlay">
+          <div class="tattoo-artist">Jake Moreno</div>
+          <div class="tattoo-style">Portrait Realism</div>
+        </div>
+      </div>
+
+      <div class="tattoo-card reveal">
+        <img src="https://images.unsplash.com/photo-1542727365-19732a80dcfd?w=600&q=75" alt="Cover-up tattoo by Yuki Tanaka" loading="lazy" width="600" height="800">
+        <div class="tattoo-overlay">
+          <div class="tattoo-artist">Yuki Tanaka</div>
+          <div class="tattoo-style">Cover-Up Work</div>
+        </div>
+      </div>
+
+      <div class="tattoo-card reveal">
+        <img src="tattoo-lettering.jpg" alt="Lettering and script tattoo by Jake Moreno" loading="lazy" width="600" height="800">
+        <div class="tattoo-overlay">
+          <div class="tattoo-artist">Sara Bell</div>
+          <div class="tattoo-style">Lettering & Script</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ARTISTS -->
+<section class="section" id="artists">
+  <div class="section-inner">
+    <div class="artists-header">
+      <div class="reveal">
+        <p class="label">The Talent</p>
+        <h2>Meet Our Artists</h2>
+      </div>
+      <a href="#booking" class="btn-ghost reveal">View All</a>
+    </div>
+    <div class="artists-grid stagger">
+      <div class="artist-card reveal">
+        <img src="artist-jake.jpg" alt="Jake Moreno — Black and Grey realism artist" loading="lazy" decoding="async" width="700" height="1050">
+        <div class="artist-pill">Black & Grey</div>
+        <div class="artist-foot">
+          <div class="artist-name">Jake Moreno</div>
+          <div class="artist-style">Realism · Black & Grey</div>
+        </div>
+      </div>
+      <div class="artist-card reveal">
+        <img src="artist-yuki.jpg" alt="Yuki Tanaka — Japanese style tattoo artist" loading="lazy" decoding="async" width="700" height="1050">
+        <div class="artist-pill">Japanese</div>
+        <div class="artist-foot">
+          <div class="artist-name">Yuki Tanaka</div>
+          <div class="artist-style">Japanese · Neo-Trad</div>
+        </div>
+      </div>
+      <div class="artist-card reveal" id="thirdArtist" style="display:none">
+        <img src="artist-sara.jpg" alt="Sara Bell — Fine line botanical tattoos" loading="lazy" decoding="async" width="700" height="1050">
+        <div class="artist-pill">Fine Line</div>
+        <div class="artist-foot">
+          <div class="artist-name">Sara Bell</div>
+          <div class="artist-style">Fine Line · Botanical</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SERVICES -->
+<section class="section services-bg" id="services">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="label">What We Offer</p>
+      <h2>Our Services</h2>
+    </div>
+    <div class="services-grid stagger">
+      <div class="service-card reveal">
+        <div class="service-n">01</div>
+        <div class="service-title">Custom Design</div>
+        <p class="service-desc">Fully bespoke artwork created in collaboration with your chosen artist. No templates, no reuse.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-n">02</div>
+        <div class="service-title">Cover-Up Work</div>
+        <p class="service-desc">Transforming old or unwanted tattoos into something you're proud to show. Assessment session required.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-n">03</div>
+        <div class="service-title">Touch-Up & Repair</div>
+        <p class="service-desc">Restoring faded or aged work to its original vibrancy. Tattoos assessed in person first.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-n">04</div>
+        <div class="service-title">Consultation</div>
+        <p class="service-desc">Free 30-minute sessions with your chosen artist to plan size, placement, and direction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BOOKING CTA -->
+<section class="booking-section" id="booking">
+  <div class="reveal">
+    <p class="label" style="color:rgba(255,255,255,.5);justify-content:center">
+      <span style="background:rgba(255,255,255,.3);flex-shrink:0"></span>
+      Ready to start
+    </p>
+    <h2 style="color:#fff;margin:.6rem 0 .8rem">Start Your Story</h2>
+    <p>Book a free 30-minute consultation. Tell us your idea, meet your artist, get a quote — no commitment required.</p>
+    <a href="mailto:hello@inkblood.co.uk" class="btn btn-white" style="margin-top:2.5rem">Book a Consultation →</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-bg" id="faq">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="label">Common Questions</p>
+      <h2>Before You Book</h2>
+    </div>
+    <div class="faq-list reveal" role="list">
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          How much does a tattoo cost?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-a">Pricing depends on size, complexity, and placement. Our minimum session rate is £80. We'll give you an accurate quote during your free consultation.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          How do I book an appointment?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-a">Email us or DM on Instagram. A deposit is required to secure your slot and comes off your final price.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          Do you do walk-ins?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-a">We accept walk-ins when artists have availability, but we always recommend booking in advance to secure your preferred artist and time.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          What styles do you specialise in?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-a">Black & grey realism, Japanese traditional, fine line, neo-traditional, geometric, and illustrative styles. Our eight artists cover all of these between them.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          How should I prepare?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-a">Eat a proper meal beforehand, wear comfortable clothing, stay hydrated, and avoid alcohol for 24 hours before your session.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+          Do you offer free touch-ups?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-a">Yes. One complimentary touch-up within 6 weeks of your tattoo, provided aftercare instructions were followed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="footer-logo">INK<em>BLOOD</em></a>
+      <p class="footer-tagline">Northern Quarter, Manchester. Custom tattoo art since 2018. Come with an idea, leave with a story.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div class="footer-col-title">Studio</div>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#artists">Artists</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#booking">Book Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul>
+          <li><a href="mailto:hello@inkblood.co.uk">hello@inkblood.co.uk</a></li>
+          <li><a href="tel:+441612345678">+44 161 234 5678</a></li>
+          <li><a href="#">17 Hilton St, Manchester</a></li>
+          <li><a href="#">Mon–Sat: 10am–7pm</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Follow</div>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Inkblood Studio Ltd.</span>
+    <span class="footer-credit">Website by <a href="https://meret.digital">MERET</a></span>
+  </div>
+</footer>
+
+<script>
+// ── CURSOR (desktop only, @media hover:hover) ──
+const dot = document.getElementById('cDot');
+const ring = document.getElementById('cRing');
+if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  let mx=0,my=0,rx=0,ry=0;
+  const booking = document.getElementById('booking');
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx+'px'; dot.style.top = my+'px';
+
+    // Switch cursor color when over the red booking section
+    const rect = booking.getBoundingClientRect();
+    const onRed = mx >= rect.left && mx <= rect.right && my >= rect.top && my <= rect.bottom;
+    dot.classList.toggle('on-light', onRed);
+    ring.classList.toggle('on-light', onRed);
+  }, {passive:true});
+  // Emil: laggy ring using rAF — feels natural
+  (function tick(){
+    rx += (mx-rx) * 0.13;
+    ry += (my-ry) * 0.13;
+    ring.style.left = rx+'px';
+    ring.style.top = ry+'px';
+    requestAnimationFrame(tick);
+  })();
+}
+
+// ── NAV STUCK STATE ──
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('stuck', window.scrollY > 60);
+}, {passive:true});
+
+// ── STICKY MOBILE CTA ──
+const bar = document.getElementById('stickyBar');
+window.addEventListener('scroll', () => {
+  bar.classList.toggle('show', window.scrollY > 500);
+}, {passive:true});
+
+// ── THIRD ARTIST (desktop only) ──
+const third = document.getElementById('thirdArtist');
+function checkDesktop() {
+  third.style.display = window.innerWidth >= 900 ? 'block' : 'none';
+}
+checkDesktop();
+window.addEventListener('resize', checkDesktop, {passive:true});
+
+// ── SCROLL REVEAL ──
+// Emil: ease-out for entering elements
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target); // once
+    }
+  });
+}, {threshold: 0.1, rootMargin: '0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ── HAMBURGER MENU ──
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+function toggleMenu(open) {
+  hamburger.classList.toggle('open', open);
+  mobileMenu.classList.toggle('open', open);
+  hamburger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+hamburger.addEventListener('click', () => {
+  toggleMenu(!mobileMenu.classList.contains('open'));
+});
+
+// Close on link click
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => toggleMenu(false));
+});
+
+// Close on escape
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') toggleMenu(false);
+});
+
+
+(function(){
+  const track = document.getElementById('tTrack');
+  const prev = document.getElementById('tPrev');
+  const next = document.getElementById('tNext');
+  const dotsWrap = document.getElementById('tDots');
+  if(!track) return;
+
+  const slides = track.querySelectorAll('.t-slide');
+  const total = slides.length;
+  let perView = window.innerWidth >= 900 ? 3 : 1;
+  let current = 0;
+  const steps = Math.ceil(total / perView);
+
+  // Build dots
+  function buildDots(){
+    dotsWrap.innerHTML = '';
+    for(let i = 0; i < steps; i++){
+      const d = document.createElement('button');
+      d.className = 't-dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Go to slide ' + (i+1));
+      d.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(d);
+    }
+  }
+
+  function goTo(idx){
+    current = (idx + steps) % steps;
+    // Emil: transform only — GPU accelerated
+    track.style.transform = `translateX(-${current * 100}%)`;
+    // Update dots
+    dotsWrap.querySelectorAll('.t-dot').forEach((d,i) => d.classList.toggle('active', i === current));
+  }
+
+  prev.addEventListener('click', () => goTo(current - 1));
+  next.addEventListener('click', () => goTo(current + 1));
+
+  // Recalculate on resize
+  window.addEventListener('resize', () => {
+    const newPer = window.innerWidth >= 900 ? 3 : 1;
+    if(newPer !== perView){
+      perView = newPer;
+      current = 0;
+      buildDots();
+      goTo(0);
+    }
+  }, {passive:true});
+
+  buildDots();
+  goTo(0);
+
+  // Touch swipe support
+  let startX = 0;
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
+  track.addEventListener('touchend', e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if(Math.abs(diff) > 50) diff > 0 ? goTo(current+1) : goTo(current-1);
+  }, {passive:true});
+})();
+
+
+// Emil: CSS transitions (max-height) are interruptible — correct approach
+document.querySelectorAll('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q');
+  function toggle() {
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+    // Open clicked if it was closed
+    if (!isOpen) {
+      item.classList.add('open');
+      q.setAttribute('aria-expanded','true');
+    }
+  }
+  q.addEventListener('click', toggle);
+  // Emil: keyboard interactions should not animate — but here it's content reveal, not frequent action
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+});
+</script>
+</body>
+</html>
